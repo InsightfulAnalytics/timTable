@@ -5,9 +5,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm start          # Start dev server (pbiviz start) — opens localhost with live reload
-npm run package    # Build .pbiviz file for AppSource / report import
-npm run lint       # Run ESLint (eslint.config.mjs, @typescript-eslint rules)
+bun run start      # Start dev server (pbiviz start); opens localhost with live reload
+bun run package    # Build .pbiviz file for AppSource / report import
+bun run lint       # Run ESLint (eslint.config.mjs, @typescript-eslint rules)
 ```
 
 There are no unit tests. Validation is done by loading the visual in Power BI Desktop or the dev server.

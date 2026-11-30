@@ -11,7 +11,7 @@
     "pbiviz": "pbiviz",
     "start": "pbiviz start",
     "package": "pbiviz package",
-    "lint": "npx eslint ."
+    "lint": "eslint ."
   },
   "dependencies": {
     "@types/d3": "7.4.3",
