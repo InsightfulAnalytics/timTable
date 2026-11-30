@@ -9,3 +9,8 @@
 - **`pbir desktop refresh -m` cannot re-apply a model containing a culture** (en-AU.tmdl) — Desktop rejects re-adding an existing culture. Model TMDL changes to this project require closing and reopening Desktop.
 - **`pbir model -q` needs the report path argument** (`pbir model "Nexus Table.Report" -q "..."`) — without it the desktop connection is not resolved even when screenshots work.
 - **Desktop marshals DAX NaN/Infinity to null** in the custom-visual dataview (JSON serialization) — a visual can't distinguish 0/0 from BLANK(); don't design UX that requires that distinction.
+
+## 2026-11-30 - Bun
+
+- **`pbiviz package` shells out to `npm list powerbi-visuals-api version`** on every build, and runs `npm install --save powerbi-visuals-api@~<apiVersion>` if that finds no matching version. A Bun-installed `node_modules` passes the check (no npm install, no package-lock.json written), so npm must stay on the PATH but is not used to install.
+- **AppSource certification expects npm**: the repo must hold `package-lock.json`, and `npm install`, `npm audit` (no high or moderate) and an `"eslint"` script must pass. Before a certification submission, regenerate `package-lock.json` (`npm install --package-lock-only`) on the `certification` branch and check `npm audit`.
